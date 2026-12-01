@@ -234,7 +234,27 @@ authz_cfg = authz.Authz(pingBuilder=False, forceBuild=True, forceAllBuilds=True,
                         cancelPendingBuild=True, pauseSlave=True)
 # xxx could maybe also say 'default_action=True' instead of all the
 # '*=True' in the line above
-status = WebStatus(httpPortNumber, authz=authz_cfg)
+def run_timing(build_status):
+    """Start/elapsed of the build after builder-level locks were acquired,
+    i.e. from the start of the first step that ran."""
+    from buildbot import util
+    end = build_status.getTimes()[1]
+    for s in build_status.getSteps():
+        start = s.getTimes()[0]
+        if start is not None:
+            return {'start': time.ctime(start),
+                    'elapsed': util.formatInterval((end or util.now()) - start)}
+    return {'start': 'not started' if end else 'waiting for locks',
+            'elapsed': '-'}
+
+
+class PyPyWebStatus(WebStatus):
+    def setServiceParent(self, parent):
+        WebStatus.setServiceParent(self, parent)
+        self.templates.globals['run_timing'] = run_timing
+
+
+status = PyPyWebStatus(httpPortNumber, authz=authz_cfg)
 ircbot = IRC(host="irc.libera.chat",
              nick="bbot2",
              channels=[channel],

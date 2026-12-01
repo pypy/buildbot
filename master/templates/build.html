@@ -209,11 +209,13 @@ SourceStamps:
 
 <h2>Timing:</h2>
 <table class="info" width="100%">
-  <tr class="alt"><td class="left">Start</td><td>{{ start }}</td></tr>
+{% set run = run_timing(b) %}
+  <tr class="alt"><td class="left">Triggered</td><td>{{ start }}</td></tr>
+  <tr><td class="left">Start</td><td>{{ run.start }}</td></tr>
 {% if end %}
-  <tr><td class="left">End</td><td>{{ end }}</td></tr>
+  <tr class="alt"><td class="left">End</td><td>{{ end }}</td></tr>
 {% endif %}
-  <tr {{ 'class="alt"' if end else '' }}><td class="left">Elapsed</td><td>{{ elapsed }}</td></tr>
+  <tr {{ '' if end else 'class="alt"' }}><td class="left">Elapsed</td><td>{{ run.elapsed }}</td></tr>
 </table>
 
 <!-- PyPy specific change: hide the "resubmit build section" --!>
