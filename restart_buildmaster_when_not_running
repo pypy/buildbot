@@ -86,5 +86,5 @@ while ( wget -O - 'http://buildbot.pypy.org/waterfall' | grep --color=always -w 
 echo "*** DONE, SHUT DOWN in 5 seconds... ***"
 sleep 5 && (cd master && "$BUILDBOT_BIN" stop)
 
-echo "*** BUILDBOT DOWN, bringing it back up in 30 seconds... ***"
-sleep 30 && (cd master && "$BUILDBOT_BIN" start)
+echo "*** BUILDBOT DOWN, bringing it back up in 10 seconds... ***"
+sleep 10 && (cd master && "$BUILDBOT_BIN" start)
