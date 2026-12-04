@@ -27,6 +27,7 @@ Examples:
 """
 import argparse
 import collections
+import base64
 import datetime
 import json
 import os
@@ -118,7 +119,7 @@ def parse_pyperf(data):
 
 
 def build_codespeed_record(name, value, std_dev, args,
-                           source='legacy', suite_version=''):
+                           source='classic', suite_version=''):
     record = {
         'commitid':     args.revision,
         'branch':       args.branch,
@@ -158,18 +159,16 @@ def reject_if_garbage(records):
 def send_bulk(records, url, username=None, password=None):
     params = urllib.parse.urlencode({'json': json.dumps(records)}).encode('utf-8')
 
+    headers = {}
     if username and password:
-        mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()
-        mgr.add_password(None, url, username, password)
-        opener = urllib.request.build_opener(urllib.request.HTTPBasicAuthHandler(mgr))
-    else:
-        opener = urllib.request.build_opener()
+        token = base64.b64encode(f'{username}:{password}'.encode()).decode()
+        headers['Authorization'] = f'Basic {token}'
 
     retries = [1, 3, 6, 20]
     while True:
         try:
-            req = urllib.request.Request(url + 'result/add/json/', params)
-            resp = opener.open(req)
+            req = urllib.request.Request(url + 'result/add/json/', params, headers)
+            resp = urllib.request.urlopen(req)
             print(resp.read().decode())
             return
         except urllib.error.HTTPError as e:
@@ -246,7 +245,7 @@ def main():
     if fmt == 'legacy':
         raw = parse_legacy(data, changed=not args.baseline)
         records = [
-            build_codespeed_record(name, value, std_dev, args, source='legacy')
+            build_codespeed_record(name, value, std_dev, args, source='classic')
             for name, value, std_dev in raw
         ]
     else:
@@ -266,7 +265,7 @@ def main():
 
     username = os.environ.get('SPEED_UPLOAD_USER')
     password = os.environ.get('SPEED_UPLOAD_PASSWORD')
-    auth_note = f" as {username!r}" if username and password else " (no credentials)"
+    auth_note = " with credentials" if username and password else " (no credentials)"
 
     print(f"Uploading {len(records)} results ({fmt} format) "
           f"for {args.executable!r} env {args.host!r} to {args.url}{auth_note}")
