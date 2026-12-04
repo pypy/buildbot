@@ -117,6 +117,7 @@ timings, standard deviations and run metadata that
   <th data-col="host" data-off="1">Machine</th>
   <th data-col="cpu" data-off="1">CPU</th>
   <th data-col="suitever" data-off="1">Suite ver</th>
+  <th data-col="loops" data-off="1" title="pyperformance --same-loops reference; empty: calibrated">Loops</th>
   <th data-col="date">Date</th>
   <th data-col="commitdate" data-off="1">Commit date</th>
   <th data-col="size" data-off="1">Size</th>
@@ -148,6 +149,7 @@ timings, standard deviations and run metadata that
   <td>{{ r.host|e }}</td>
   <td class="wide">{{ r.cpu|e }}</td>
   <td>{{ r.suite_version|e }}</td>
+  <td{% if r.same_loops %} title="{{ r.same_loops|e }}"{% endif %}>{{ r.same_loops.split('@')[0]|e }}</td>
   <td data-s="{{ r.mtime }}">{{ r.date|e }}</td>
   <td>{{ r.commit_date|e }}</td>
   <td class="num" data-s="{{ r.bytes }}">{{ r.size|e }}</td>

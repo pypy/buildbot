@@ -1,0 +1,757 @@
+{
+ "benchmarks": [
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "2to3"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "ascii85_large"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "ascii85_small"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_generators"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_cpu_io_mixed"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_cpu_io_mixed_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_cpu_io_mixed"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_cpu_io_mixed_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_io"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_io_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_memoization"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_memoization_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_eager_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_io"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_io_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_memoization"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_memoization_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_none"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "async_tree_none_tg"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "asyncio_tcp"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "asyncio_tcp_ssl"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "asyncio_websockets"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "base16_large"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 32,
+    "name": "base16_small"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "base32_large"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "base32_small"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 16,
+    "name": "base64_large"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 128,
+    "name": "base64_small"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "base85_large"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "base85_small"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "bench_mp_pool"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "bench_thread_pool"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "bpe_tokeniser"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "chameleon"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "chaos"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2048,
+    "name": "comprehensions"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "connected_components"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "coroutines"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "coverage"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 16,
+    "name": "create_gc_cycles"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "crypto_pyaes"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "dask"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 64,
+    "name": "deepcopy"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1024,
+    "name": "deepcopy_memo"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8192,
+    "name": "deepcopy_reduce"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "deltablue"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "django_template"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "docutils"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "dulwich_log"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "fannkuch"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "fastapi_http"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "float"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 16,
+    "name": "gc_traversal"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "generators"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "genshi_text"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "genshi_xml"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "go"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 4,
+    "name": "hexiom"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "html5lib"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "json_dumps"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 512,
+    "name": "json_loads"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "k_core"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 512,
+    "name": "logging_format"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 32768,
+    "name": "logging_silent"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 512,
+    "name": "logging_simple"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 4,
+    "name": "mako"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 64,
+    "name": "many_optionals"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "mdp"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "meteor_contest"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "nbody"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "nqueens"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "pathlib"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 128,
+    "name": "pickle"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 256,
+    "name": "pickle_dict"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1024,
+    "name": "pickle_list"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 4,
+    "name": "pickle_pure_python"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "pidigits"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "pprint_pformat"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "pprint_safe_repr"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "pyflate"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "python_startup"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "python_startup_no_site"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "raytrace"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "regex_compile"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "regex_dna"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "regex_effbot"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 4,
+    "name": "regex_v8"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "richards"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "richards_super"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "scimark_fft"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "scimark_lu"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "scimark_monte_carlo"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "scimark_sor"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 8,
+    "name": "scimark_sparse_mat_mult"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "shortest_path"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "spectral_norm"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sphinx"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sqlalchemy_declarative"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "sqlalchemy_imperative"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sqlglot_v2_normalize"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sqlglot_v2_optimize"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 32,
+    "name": "sqlglot_v2_parse"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 16,
+    "name": "sqlglot_v2_transpile"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2048,
+    "name": "sqlite_synth"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "subparsers"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sympy_expand"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2,
+    "name": "sympy_integrate"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sympy_str"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "sympy_sum"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "telco"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "tomli_loads"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "tornado_http"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 64,
+    "name": "typing_runtime_protocols"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 2048,
+    "name": "unpack_sequence"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 256,
+    "name": "unpickle"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1024,
+    "name": "unpickle_list"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 4,
+    "name": "unpickle_pure_python"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 64,
+    "name": "urlsafe_base64_small"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "xdsl_constant_fold"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "xml_etree_pure_python_generate"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "xml_etree_pure_python_iterparse"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "xml_etree_pure_python_parse"
+   }
+  },
+  {
+   "metadata": {
+    "loops": 1,
+    "name": "xml_etree_pure_python_process"
+   }
+  }
+ ],
+ "metadata": {
+  "description": "pyperformance --same-loops reference: the loops of each benchmark, fixed so every run measures the same iterations",
+  "jit": "nojit",
+  "performance_version": "1.14.0",
+  "source_branch": "py3.12",
+  "source_date": "2026-12-03",
+  "source_host": "benchmarker2",
+  "source_run": "189807:5da3464b69d6-64-pyperformance-nojit.json"
+ }
+}

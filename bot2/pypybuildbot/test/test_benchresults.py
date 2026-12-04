@@ -190,12 +190,16 @@ def test_extract_annotated_pyperf(tmpdir):
                             buildbot_branch='main',
                             buildbot_build_number=239,
                             buildbot_variant='lto',
-                            buildbot_configure_args='--with-lto')
+                            buildbot_configure_args='--with-lto',
+                            buildbot_same_loops='1.14.0-jit.json@0123456789ab')
     out = extract(write(tmpdir, 'annotated.json', data))
     assert out['branch'] == 'main'
     assert out['build_number'] == 239
     assert out['variant'] == 'lto'
     assert out['configure_args'] == '--with-lto'
+    assert out['same_loops'] == '1.14.0-jit.json@0123456789ab'
+    # unannotated: the loops were calibrated
+    assert extract(write(tmpdir, 'perf.json', PYPERF))['same_loops'] == ''
 
 
 def test_extract_bad_files(tmpdir):
