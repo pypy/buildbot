@@ -3,745 +3,869 @@
   {
    "metadata": {
     "loops": 1,
-    "name": "2to3"
+    "name": "2to3",
+    "pyperformance_benchmark": "2to3"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "ascii85_large"
+    "name": "ascii85_large",
+    "pyperformance_benchmark": "ascii85_large"
    }
   },
   {
    "metadata": {
     "loops": 64,
-    "name": "ascii85_small"
+    "name": "ascii85_small",
+    "pyperformance_benchmark": "ascii85_small"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_generators"
+    "name": "async_generators",
+    "pyperformance_benchmark": "async_generators"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_cpu_io_mixed"
+    "name": "async_tree_cpu_io_mixed",
+    "pyperformance_benchmark": "async_tree_cpu_io_mixed"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_cpu_io_mixed_tg"
+    "name": "async_tree_cpu_io_mixed_tg",
+    "pyperformance_benchmark": "async_tree_cpu_io_mixed_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager"
+    "name": "async_tree_eager",
+    "pyperformance_benchmark": "async_tree_eager"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_cpu_io_mixed"
+    "name": "async_tree_eager_cpu_io_mixed",
+    "pyperformance_benchmark": "async_tree_eager_cpu_io_mixed"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_cpu_io_mixed_tg"
+    "name": "async_tree_eager_cpu_io_mixed_tg",
+    "pyperformance_benchmark": "async_tree_eager_cpu_io_mixed_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_io"
+    "name": "async_tree_eager_io",
+    "pyperformance_benchmark": "async_tree_eager_io"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_io_tg"
+    "name": "async_tree_eager_io_tg",
+    "pyperformance_benchmark": "async_tree_eager_io_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_memoization"
+    "name": "async_tree_eager_memoization",
+    "pyperformance_benchmark": "async_tree_eager_memoization"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_memoization_tg"
+    "name": "async_tree_eager_memoization_tg",
+    "pyperformance_benchmark": "async_tree_eager_memoization_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_eager_tg"
+    "name": "async_tree_eager_tg",
+    "pyperformance_benchmark": "async_tree_eager_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_io"
+    "name": "async_tree_io",
+    "pyperformance_benchmark": "async_tree_io"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_io_tg"
+    "name": "async_tree_io_tg",
+    "pyperformance_benchmark": "async_tree_io_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_memoization"
+    "name": "async_tree_memoization",
+    "pyperformance_benchmark": "async_tree_memoization"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_memoization_tg"
+    "name": "async_tree_memoization_tg",
+    "pyperformance_benchmark": "async_tree_memoization_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_none"
+    "name": "async_tree_none",
+    "pyperformance_benchmark": "async_tree"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "async_tree_none_tg"
+    "name": "async_tree_none_tg",
+    "pyperformance_benchmark": "async_tree_tg"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "asyncio_tcp"
+    "name": "asyncio_tcp",
+    "pyperformance_benchmark": "asyncio_tcp"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "asyncio_tcp_ssl"
+    "name": "asyncio_tcp_ssl",
+    "pyperformance_benchmark": "asyncio_tcp_ssl"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "asyncio_websockets"
+    "name": "asyncio_websockets",
+    "pyperformance_benchmark": "asyncio_websockets"
    }
   },
   {
    "metadata": {
     "loops": 4,
-    "name": "base16_large"
+    "name": "base16_large",
+    "pyperformance_benchmark": "base16_large"
    }
   },
   {
    "metadata": {
     "loops": 256,
-    "name": "base16_small"
+    "name": "base16_small",
+    "pyperformance_benchmark": "base16_small"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "base32_large"
+    "name": "base32_large",
+    "pyperformance_benchmark": "base32_large"
    }
   },
   {
    "metadata": {
     "loops": 64,
-    "name": "base32_small"
+    "name": "base32_small",
+    "pyperformance_benchmark": "base32_small"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "base64_large"
+    "name": "base64_large",
+    "pyperformance_benchmark": "base64_large"
    }
   },
   {
    "metadata": {
     "loops": 1024,
-    "name": "base64_small"
+    "name": "base64_small",
+    "pyperformance_benchmark": "base64_small"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "base85_large"
+    "name": "base85_large",
+    "pyperformance_benchmark": "base85_large"
    }
   },
   {
    "metadata": {
     "loops": 128,
-    "name": "base85_small"
+    "name": "base85_small",
+    "pyperformance_benchmark": "base85_small"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "bench_mp_pool"
+    "name": "bench_mp_pool",
+    "pyperformance_benchmark": "concurrent_imap_mp_pool"
    }
   },
   {
    "metadata": {
     "loops": 64,
-    "name": "bench_thread_pool"
+    "name": "bench_thread_pool",
+    "pyperformance_benchmark": "concurrent_imap_thread_pool"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "bpe_tokeniser"
+    "name": "bpe_tokeniser",
+    "pyperformance_benchmark": "bpe_tokeniser"
    }
   },
   {
    "metadata": {
     "loops": 32,
-    "name": "chameleon"
+    "name": "chameleon",
+    "pyperformance_benchmark": "chameleon"
    }
   },
   {
    "metadata": {
     "loops": 32,
-    "name": "chaos"
+    "name": "chaos",
+    "pyperformance_benchmark": "chaos"
    }
   },
   {
    "metadata": {
     "loops": 16384,
-    "name": "comprehensions"
+    "name": "comprehensions",
+    "pyperformance_benchmark": "comprehensions"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "connected_components"
+    "name": "connected_components",
+    "pyperformance_benchmark": "networkx_connected_components"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "coroutines"
+    "name": "coroutines",
+    "pyperformance_benchmark": "coroutines"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "coverage"
+    "name": "coverage",
+    "pyperformance_benchmark": "coverage"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "create_gc_cycles"
+    "name": "create_gc_cycles",
+    "pyperformance_benchmark": "gc_collect"
    }
   },
   {
    "metadata": {
     "loops": 32,
-    "name": "crypto_pyaes"
+    "name": "crypto_pyaes",
+    "pyperformance_benchmark": "crypto_pyaes"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "dask"
+    "name": "dask",
+    "pyperformance_benchmark": "dask"
    }
   },
   {
    "metadata": {
     "loops": 2048,
-    "name": "deepcopy"
+    "name": "deepcopy",
+    "pyperformance_benchmark": "deepcopy"
    }
   },
   {
    "metadata": {
     "loops": 16384,
-    "name": "deepcopy_memo"
+    "name": "deepcopy_memo",
+    "pyperformance_benchmark": "deepcopy_memo"
    }
   },
   {
    "metadata": {
     "loops": 131072,
-    "name": "deepcopy_reduce"
+    "name": "deepcopy_reduce",
+    "pyperformance_benchmark": "deepcopy_reduce"
    }
   },
   {
    "metadata": {
     "loops": 512,
-    "name": "deltablue"
+    "name": "deltablue",
+    "pyperformance_benchmark": "deltablue"
    }
   },
   {
    "metadata": {
     "loops": 32,
-    "name": "django_template"
+    "name": "django_template",
+    "pyperformance_benchmark": "django_template"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "docutils"
+    "name": "docutils",
+    "pyperformance_benchmark": "docutils"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "dulwich_log"
+    "name": "dulwich_log",
+    "pyperformance_benchmark": "dulwich_log"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "fannkuch"
+    "name": "fannkuch",
+    "pyperformance_benchmark": "fannkuch"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "fastapi_http"
+    "name": "fastapi_http",
+    "pyperformance_benchmark": "fastapi"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "float"
+    "name": "float",
+    "pyperformance_benchmark": "float"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "gc_traversal"
+    "name": "gc_traversal",
+    "pyperformance_benchmark": "gc_traversal"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "generators"
+    "name": "generators",
+    "pyperformance_benchmark": "generators"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "genshi_text"
+    "name": "genshi_text",
+    "pyperformance_benchmark": "genshi_text"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "genshi_xml"
+    "name": "genshi_xml",
+    "pyperformance_benchmark": "genshi_xml"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "go"
+    "name": "go",
+    "pyperformance_benchmark": "go"
    }
   },
   {
    "metadata": {
     "loops": 128,
-    "name": "hexiom"
+    "name": "hexiom",
+    "pyperformance_benchmark": "hexiom"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "html5lib"
+    "name": "html5lib",
+    "pyperformance_benchmark": "html5lib"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "json_dumps"
+    "name": "json_dumps",
+    "pyperformance_benchmark": "json_dumps"
    }
   },
   {
    "metadata": {
     "loops": 1024,
-    "name": "json_loads"
+    "name": "json_loads",
+    "pyperformance_benchmark": "json_loads"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "k_core"
+    "name": "k_core",
+    "pyperformance_benchmark": "networkx_k_core"
    }
   },
   {
    "metadata": {
     "loops": 4096,
-    "name": "logging_format"
+    "name": "logging_format",
+    "pyperformance_benchmark": "logging_format"
    }
   },
   {
    "metadata": {
     "loops": 8388608,
-    "name": "logging_silent"
+    "name": "logging_silent",
+    "pyperformance_benchmark": "logging_silent"
    }
   },
   {
    "metadata": {
     "loops": 8192,
-    "name": "logging_simple"
+    "name": "logging_simple",
+    "pyperformance_benchmark": "logging_simple"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "mako"
+    "name": "mako",
+    "pyperformance_benchmark": "mako"
    }
   },
   {
    "metadata": {
     "loops": 512,
-    "name": "many_optionals"
+    "name": "many_optionals",
+    "pyperformance_benchmark": "argparse"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "mdp"
+    "name": "mdp",
+    "pyperformance_benchmark": "mdp"
    }
   },
   {
    "metadata": {
     "loops": 4,
-    "name": "meteor_contest"
+    "name": "meteor_contest",
+    "pyperformance_benchmark": "meteor_contest"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "nbody"
+    "name": "nbody",
+    "pyperformance_benchmark": "nbody"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "nqueens"
+    "name": "nqueens",
+    "pyperformance_benchmark": "nqueens"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "pathlib"
+    "name": "pathlib",
+    "pyperformance_benchmark": "pathlib"
    }
   },
   {
    "metadata": {
     "loops": 512,
-    "name": "pickle"
+    "name": "pickle",
+    "pyperformance_benchmark": "pickle"
    }
   },
   {
    "metadata": {
     "loops": 2048,
-    "name": "pickle_dict"
+    "name": "pickle_dict",
+    "pyperformance_benchmark": "pickle_dict"
    }
   },
   {
    "metadata": {
     "loops": 8192,
-    "name": "pickle_list"
+    "name": "pickle_list",
+    "pyperformance_benchmark": "pickle_list"
    }
   },
   {
    "metadata": {
     "loops": 256,
-    "name": "pickle_pure_python"
+    "name": "pickle_pure_python",
+    "pyperformance_benchmark": "pickle_pure_python"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "pidigits"
+    "name": "pidigits",
+    "pyperformance_benchmark": "pidigits"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "pprint_pformat"
+    "name": "pprint_pformat",
+    "pyperformance_benchmark": "pprint_pformat"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "pprint_safe_repr"
+    "name": "pprint_safe_repr",
+    "pyperformance_benchmark": "pprint_safe_repr"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "pyflate"
+    "name": "pyflate",
+    "pyperformance_benchmark": "pyflate"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "python_startup"
+    "name": "python_startup",
+    "pyperformance_benchmark": "python_startup"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "python_startup_no_site"
+    "name": "python_startup_no_site",
+    "pyperformance_benchmark": "python_startup_no_site"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "raytrace"
+    "name": "raytrace",
+    "pyperformance_benchmark": "raytrace"
    }
   },
   {
    "metadata": {
     "loops": 4,
-    "name": "regex_compile"
+    "name": "regex_compile",
+    "pyperformance_benchmark": "regex_compile"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "regex_dna"
+    "name": "regex_dna",
+    "pyperformance_benchmark": "regex_dna"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "regex_effbot"
+    "name": "regex_effbot",
+    "pyperformance_benchmark": "regex_effbot"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "regex_v8"
+    "name": "regex_v8",
+    "pyperformance_benchmark": "regex_v8"
    }
   },
   {
    "metadata": {
     "loops": 128,
-    "name": "richards"
+    "name": "richards",
+    "pyperformance_benchmark": "richards"
    }
   },
   {
    "metadata": {
     "loops": 64,
-    "name": "richards_super"
+    "name": "richards_super",
+    "pyperformance_benchmark": "richards_super"
    }
   },
   {
    "metadata": {
     "loops": 32,
-    "name": "scimark_fft"
+    "name": "scimark_fft",
+    "pyperformance_benchmark": "scimark_fft"
    }
   },
   {
    "metadata": {
     "loops": 128,
-    "name": "scimark_lu"
+    "name": "scimark_lu",
+    "pyperformance_benchmark": "scimark_lu"
    }
   },
   {
    "metadata": {
     "loops": 64,
-    "name": "scimark_monte_carlo"
+    "name": "scimark_monte_carlo",
+    "pyperformance_benchmark": "scimark_monte_carlo"
    }
   },
   {
    "metadata": {
     "loops": 256,
-    "name": "scimark_sor"
+    "name": "scimark_sor",
+    "pyperformance_benchmark": "scimark_sor"
    }
   },
   {
    "metadata": {
     "loops": 1024,
-    "name": "scimark_sparse_mat_mult"
+    "name": "scimark_sparse_mat_mult",
+    "pyperformance_benchmark": "scimark_sparse_mat_mult"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "shortest_path"
+    "name": "shortest_path",
+    "pyperformance_benchmark": "networkx"
    }
   },
   {
    "metadata": {
     "loops": 32,
-    "name": "spectral_norm"
+    "name": "spectral_norm",
+    "pyperformance_benchmark": "spectral_norm"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "sphinx"
+    "name": "sphinx",
+    "pyperformance_benchmark": "sphinx"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "sqlalchemy_declarative"
+    "name": "sqlalchemy_declarative",
+    "pyperformance_benchmark": "sqlalchemy_declarative"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "sqlalchemy_imperative"
+    "name": "sqlalchemy_imperative",
+    "pyperformance_benchmark": "sqlalchemy_imperative"
    }
   },
   {
    "metadata": {
     "loops": 4,
-    "name": "sqlglot_v2_normalize"
+    "name": "sqlglot_v2_normalize",
+    "pyperformance_benchmark": "sqlglot_v2"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "sqlglot_v2_optimize"
+    "name": "sqlglot_v2_optimize",
+    "pyperformance_benchmark": "sqlglot_v2_optimize"
    }
   },
   {
    "metadata": {
     "loops": 1024,
-    "name": "sqlglot_v2_parse"
+    "name": "sqlglot_v2_parse",
+    "pyperformance_benchmark": "sqlglot_v2_parse"
    }
   },
   {
    "metadata": {
     "loops": 256,
-    "name": "sqlglot_v2_transpile"
+    "name": "sqlglot_v2_transpile",
+    "pyperformance_benchmark": "sqlglot_v2_transpile"
    }
   },
   {
    "metadata": {
     "loops": 32768,
-    "name": "sqlite_synth"
+    "name": "sqlite_synth",
+    "pyperformance_benchmark": "sqlite_synth"
    }
   },
   {
    "metadata": {
     "loops": 8,
-    "name": "subparsers"
+    "name": "subparsers",
+    "pyperformance_benchmark": "argparse_subparsers"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "sympy_expand"
+    "name": "sympy_expand",
+    "pyperformance_benchmark": "sympy_expand"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "sympy_integrate"
+    "name": "sympy_integrate",
+    "pyperformance_benchmark": "sympy_integrate"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "sympy_str"
+    "name": "sympy_str",
+    "pyperformance_benchmark": "sympy_str"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "sympy_sum"
+    "name": "sympy_sum",
+    "pyperformance_benchmark": "sympy_sum"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "telco"
+    "name": "telco",
+    "pyperformance_benchmark": "telco"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "tomli_loads"
+    "name": "tomli_loads",
+    "pyperformance_benchmark": "tomli_loads"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "tornado_http"
+    "name": "tornado_http",
+    "pyperformance_benchmark": "tornado_http"
    }
   },
   {
    "metadata": {
     "loops": 2048,
-    "name": "typing_runtime_protocols"
+    "name": "typing_runtime_protocols",
+    "pyperformance_benchmark": "typing_runtime_protocols"
    }
   },
   {
    "metadata": {
     "loops": 8388608,
-    "name": "unpack_sequence"
+    "name": "unpack_sequence",
+    "pyperformance_benchmark": "unpack_sequence"
    }
   },
   {
    "metadata": {
     "loops": 512,
-    "name": "unpickle"
+    "name": "unpickle",
+    "pyperformance_benchmark": "unpickle"
    }
   },
   {
    "metadata": {
     "loops": 2048,
-    "name": "unpickle_list"
+    "name": "unpickle_list",
+    "pyperformance_benchmark": "unpickle_list"
    }
   },
   {
    "metadata": {
     "loops": 128,
-    "name": "unpickle_pure_python"
+    "name": "unpickle_pure_python",
+    "pyperformance_benchmark": "unpickle_pure_python"
    }
   },
   {
    "metadata": {
     "loops": 512,
-    "name": "urlsafe_base64_small"
+    "name": "urlsafe_base64_small",
+    "pyperformance_benchmark": "urlsafe_base64_small"
    }
   },
   {
    "metadata": {
     "loops": 16,
-    "name": "xdsl_constant_fold"
+    "name": "xdsl_constant_fold",
+    "pyperformance_benchmark": "xdsl"
    }
   },
   {
    "metadata": {
     "loops": 2,
-    "name": "xml_etree_pure_python_generate"
+    "name": "xml_etree_pure_python_generate",
+    "pyperformance_benchmark": "xml_etree_generate"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "xml_etree_pure_python_iterparse"
+    "name": "xml_etree_pure_python_iterparse",
+    "pyperformance_benchmark": "xml_etree_iterparse"
    }
   },
   {
    "metadata": {
     "loops": 1,
-    "name": "xml_etree_pure_python_parse"
+    "name": "xml_etree_pure_python_parse",
+    "pyperformance_benchmark": "xml_etree_parse"
    }
   },
   {
    "metadata": {
     "loops": 4,
-    "name": "xml_etree_pure_python_process"
+    "name": "xml_etree_pure_python_process",
+    "pyperformance_benchmark": "xml_etree_process"
    }
   }
  ],

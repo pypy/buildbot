@@ -1044,7 +1044,10 @@ def update_benchmarks_repo(platform, factory,
 
 # Pinned: the loops reference files and the step names follow this version.
 # On a bump, regenerate pyperformance-loops/<version>-{jit,nojit}.json from a
-# py3.12 run of the new version.
+# py3.12 run of the new version, and check that
+# pyperformance-patches/patch_same_loops_pypy.py still applies: it records the
+# manifest entry of each result ('pyperformance_benchmark'), which is what
+# --same-loops looks up.
 PYPERFORMANCE_VERSION = '1.14.0'
 PYPERFORMANCE_LOOPS_DIR = os.path.join(os.path.dirname(__file__),
                                        'pyperformance-loops')

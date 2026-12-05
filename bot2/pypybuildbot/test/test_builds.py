@@ -278,3 +278,20 @@ class TestParseRevision(object):
         self.rebuilt.build = FakeBuild({'revision':u''})
         self.rebuilt.start()
         assert self.rebuilt.build.getProperties()['revision'] == ''
+
+
+def test_pyperformance_loops_refs():
+    # patch_same_loops_pypy.py looks the loops up by manifest entry, so every
+    # result carries the entry that produced it, once, with a loops count
+    import json
+    for jit in ('jit', 'nojit'):
+        path, ref, stamp = builds.pyperformance_loops_ref(jit)
+        with open(path) as f:
+            data = json.load(f)
+        assert data['metadata']['performance_version'] == \
+            builds.PYPERFORMANCE_VERSION
+        entries = [b['metadata']['pyperformance_benchmark']
+                   for b in data['benchmarks']]
+        assert len(entries) == len(set(entries))
+        for b in data['benchmarks']:
+            assert b['metadata']['loops'] >= 1
