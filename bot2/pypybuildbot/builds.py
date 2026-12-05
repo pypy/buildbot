@@ -11,6 +11,7 @@ from pypybuildbot.util import symlink_force
 from buildbot.status.results import SKIPPED, SUCCESS
 import base64
 import glob
+import hashlib
 import os
 import json
 import re
@@ -52,6 +53,16 @@ class ShellCmd(shell.ShellCommand):
         if cmd is not None and cmd.rc == -1:
             return self.describe(True) + ['aborted']
         return shell.ShellCommand.getText(self, cmd, results)
+
+
+class ClassicBenchmarkCmd(ShellCmd):
+    # 'run classic <hg node>': the revision comes from the benchmark_revision
+    # property that update_benchmarks_repo sets
+    def describe(self, done=False):
+        rev = None
+        if self.build is not None:
+            rev = self.getProperty('benchmark_revision')
+        return ['run', 'classic', rev or '?']
 
 
 class UploadCmd(ShellCmd):
@@ -1018,9 +1029,37 @@ def update_benchmarks_repo(platform, factory,
     factory.addStep(ShellCmd(description="benchmrk: hg update",
         command=Interpolate("hg update --clean %(prop:benchmark_branch)s"),
         workdir='./benchmarks'))
-    factory.addStep(ShellCmd(description="benchmrk: hg report revision",
+    def extract_benchmark_revision(rc, stdout, stderr):
+        # 'got_revision:{rev}:{node}' -> short node, for ClassicBenchmarkCmd
+        parts = stdout.strip().split(':')
+        if rc != 0 or len(parts) != 3:
+            return {}
+        return {'benchmark_revision': parts[2][:8]}
+    factory.addStep(shell.SetPropertyFromCommand(
+        description="benchmrk: hg report revision",
         command=Interpolate("hg parents --template='got_revision:{rev}:{node}'"),
+        extract_fn=extract_benchmark_revision,
         workdir='./benchmarks'))
+
+
+# Pinned: the loops reference files and the step names follow this version.
+# On a bump, regenerate pyperformance-loops/<version>-{jit,nojit}.json from a
+# py3.12 run of the new version, and check that
+# pyperformance-patches/patch_same_loops_pypy.py still applies: it records the
+# manifest entry of each result ('pyperformance_benchmark'), which is what
+# --same-loops looks up.
+PYPERFORMANCE_VERSION = '1.14.0'
+PYPERFORMANCE_LOOPS_DIR = os.path.join(os.path.dirname(__file__),
+                                       'pyperformance-loops')
+
+
+def pyperformance_loops_ref(jit):
+    """(master path, worker file name, stamp) of the --same-loops reference"""
+    name = '%s-%s.json' % (PYPERFORMANCE_VERSION, jit)
+    path = os.path.join(PYPERFORMANCE_LOOPS_DIR, name)
+    with open(path, 'rb') as f:
+        sha = hashlib.sha256(f.read()).hexdigest()
+    return path, 'pyperformance-loops-' + name, '%s@%s' % (name, sha[:12])
 
 
 class JITBenchmark(factory.BuildFactory):
@@ -1174,7 +1213,9 @@ class JITBenchmark(factory.BuildFactory):
 
         @renderer
         def get_pyperformance_install_cmd(props):
-            spec = props.getProperty('pyperformance_spec', default='pyperformance').strip()
+            spec = props.getProperty(
+                'pyperformance_spec',
+                default='pyperformance==%s' % PYPERFORMANCE_VERSION).strip()
             return ['./pyperformance_venv/bin/pip', 'install', '--upgrade', spec]
 
         @renderer
@@ -1183,7 +1224,13 @@ class JITBenchmark(factory.BuildFactory):
             return ['./pyperformance_venv/bin/python', '-m', 'pyperformance',
                     'venv', 'recreate', '-p', target]
 
-        def get_pyperformance_run_cmd(outfile, inherit_environ=None, fast=False):
+        def get_pyperformance_run_cmd(outfile, jit, inherit_environ=None,
+                                      fast=False):
+            # --same-loops: calibration can pick a different loops count per
+            # run, and the mean of a warming-up JIT depends on it
+            path, ref, stamp = pyperformance_loops_ref(jit)
+            with open(path) as f:
+                source = json.load(f)['metadata'].get('source_run', '?')
             @renderer
             def _cmd(props):
                 target = props.getProperty('target_path')
@@ -1192,8 +1239,11 @@ class JITBenchmark(factory.BuildFactory):
                 fast_flag = '-f ' if fast else ''
                 return ['bash', '-c',
                         'rm -f %s && '
+                        'echo "loops reference: %s (from %s)" && '
                         './pyperformance_venv/bin/python -m pyperformance run '
-                        '%s%s--python %s --output %s' % (outfile, fast_flag, inherit, target, outfile)]
+                        '%s%s--same-loops %s --python %s --output %s'
+                        % (outfile, stamp, source, fast_flag, inherit, ref,
+                           target, outfile)]
             return _cmd
 
         @renderer
@@ -1234,10 +1284,10 @@ class JITBenchmark(factory.BuildFactory):
             doStepIf=is_py3_target,
             workdir='.'))
 
-        self.addStep(ShellCmd(
+        self.addStep(ClassicBenchmarkCmd(
             # this step needs exclusive access to the CPU
             locks=[lock.access('exclusive')],
-            description="run benchmarks on top of pypy-c",
+            description="run classic",
             command=get_cmd,
             workdir='./benchmarks',
             timeout=3600))
@@ -1321,16 +1371,26 @@ if failed:
             haltOnFailure=True,
             workdir='.'))
 
+        for jit in ('jit', 'nojit'):
+            path, ref, stamp = pyperformance_loops_ref(jit)
+            self.addStep(transfer.FileDownload(
+                mastersrc=path,
+                slavedest=ref,
+                doStepIf=is_py3_target,
+                workdir='.'))
+
         self.addStep(ShellCmd(
-            description='run pyperformance (jit)',
-            command=get_pyperformance_run_cmd('pyperformance_result.json'),
+            description='run pyperformance %s (jit)' % PYPERFORMANCE_VERSION,
+            command=get_pyperformance_run_cmd('pyperformance_result.json',
+                                              'jit'),
             locks=[lock.access('exclusive')],
             doStepIf=is_py3_target,
             workdir='.',
             timeout=7200))
         self.addStep(ShellCmd(
-            description='run pyperformance (nojit)',
+            description='run pyperformance %s (nojit)' % PYPERFORMANCE_VERSION,
             command=get_pyperformance_run_cmd('pyperformance_nojit_result.json',
+                                              'nojit',
                                               inherit_environ='PYPY_DISABLE_JIT',
                                               fast=True),
             env={'PYPY_DISABLE_JIT': '1'},
@@ -1363,6 +1423,27 @@ if failed:
             env=upload_env,
             logEnviron=False,
             doStepIf=is_py3_target,
+            workdir='.'))
+
+        # Stamp the loops reference into the archived files; after the
+        # uploads, so codespeed never sees the rewritten files.
+        self.addStep(transfer.FileDownload(
+            mastersrc=os.path.join(os.path.dirname(__file__),
+                                   'annotate_results.py'),
+            slavedest='annotate_results.py',
+            doStepIf=is_py3_target,
+            workdir='.'))
+        annotate = []
+        for jit, outfile in (('jit', 'pyperformance_result.json'),
+                             ('nojit', 'pyperformance_nojit_result.json')):
+            annotate.append(
+                'python3 annotate_results.py --set buildbot_same_loops=%s %s'
+                % (pyperformance_loops_ref(jit)[2], outfile))
+        self.addStep(ShellCmd(
+            description='annotate pyperformance results',
+            command=['bash', '-c', ' && '.join(annotate)],
+            doStepIf=is_py3_target,
+            haltOnFailure=False,
             workdir='.'))
 
         # Archive the legacy result file on the master

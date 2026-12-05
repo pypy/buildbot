@@ -46,7 +46,7 @@ from buildbot.status.web.base import DirectoryLister, ContextMixin
 
 # Bump when the shape of a cached entry changes: a stale index is then dropped
 # wholesale instead of feeding half-filled rows to the template.
-INDEX_VERSION = 2
+INDEX_VERSION = 3
 
 SUITE_PYPERFORMANCE = 'pyperformance'
 SUITE_LEGACY = 'legacy'
@@ -228,7 +228,7 @@ def extract(path):
            'py_impl': '', 'binary_rev': '', 'suite_version': '',
            'hostname': '', 'cpu_count': '', 'cpu_model': '', 'unit': '',
            'build_number': '', 'builder': '', 'variant': '',
-           'configure_args': ''}
+           'configure_args': '', 'same_loops': ''}
     try:
         with open(path) as f:
             data = json.load(f)
@@ -281,6 +281,8 @@ def extract(path):
     out['builder'] = md.get('buildbot_builder') or ''
     out['variant'] = md.get('buildbot_variant') or ''
     out['configure_args'] = md.get('buildbot_configure_args') or ''
+    # the --same-loops reference; empty means pyperf calibrated the loops
+    out['same_loops'] = md.get('buildbot_same_loops') or ''
     return out
 
 
@@ -571,4 +573,5 @@ class BenchResultLister(DirectoryLister, ContextMixin):
                 urllib.quote(build['builder']), build['number'])
                 if build else ''),
             'configure_args': data['configure_args'],
+            'same_loops': data['same_loops'],
         }
