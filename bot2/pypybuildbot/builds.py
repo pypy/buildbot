@@ -1225,7 +1225,7 @@ class JITBenchmark(factory.BuildFactory):
                     'venv', 'recreate', '-p', target]
 
         def get_pyperformance_run_cmd(outfile, jit, inherit_environ=None,
-                                      fast=False):
+                                      processes=None, values=None):
             # --same-loops: calibration can pick a different loops count per
             # run, and the mean of a warming-up JIT depends on it
             path, ref, stamp = pyperformance_loops_ref(jit)
@@ -1236,14 +1236,19 @@ class JITBenchmark(factory.BuildFactory):
                 target = props.getProperty('target_path')
                 inherit = ('--inherit-environ %s ' % inherit_environ
                            if inherit_environ else '')
-                fast_flag = '-f ' if fast else ''
+                # --processes and --values come from
+                # patch_pyperformance_processes_pypy.py
+                procs = ('--processes %d ' % processes
+                         if processes is not None else '')
+                if values is not None:
+                    procs += '--values %d ' % values
                 return ['bash', '-c',
                         'rm -f %s && '
                         'echo "loops reference: %s (from %s)" && '
                         './pyperformance_venv/bin/python -m pyperformance run '
                         '%s%s--same-loops %s --python %s --output %s'
-                        % (outfile, stamp, source, fast_flag, inherit, ref,
-                           target, outfile)]
+                        % (outfile, stamp, source, procs, inherit,
+                           ref, target, outfile)]
             return _cmd
 
         @renderer
@@ -1382,7 +1387,7 @@ if failed:
         self.addStep(ShellCmd(
             description='run pyperformance %s (jit)' % PYPERFORMANCE_VERSION,
             command=get_pyperformance_run_cmd('pyperformance_result.json',
-                                              'jit'),
+                                              'jit', processes=1),
             locks=[lock.access('exclusive')],
             doStepIf=is_py3_target,
             workdir='.',
@@ -1392,7 +1397,7 @@ if failed:
             command=get_pyperformance_run_cmd('pyperformance_nojit_result.json',
                                               'nojit',
                                               inherit_environ='PYPY_DISABLE_JIT',
-                                              fast=True),
+                                              processes=1, values=6),
             env={'PYPY_DISABLE_JIT': '1'},
             locks=[lock.access('exclusive')],
             doStepIf=is_py3_target,
