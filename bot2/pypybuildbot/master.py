@@ -70,6 +70,52 @@ _PYPERFORMANCE_SPEC_RE = _re.compile(
     r')$'
 )
 
+PYPERFORMANCE_MAX_PROCESSES = 6
+PYPERFORMANCE_MAX_LOOPS_MULTIPLIER = 10
+# processes * loops multiplier: more than the default run takes too long
+PYPERFORMANCE_MAX_WORK = 6
+
+
+def check_pyperformance_settings(kwargs):
+    """Validate the processes and loops multiplier of a forced benchmark.
+
+    Non-default values run only the JIT run of pyperformance and upload it to
+    a codespeed branch named after the PyPy branch, so that must be given.
+    """
+    def single(key):
+        value = kwargs.get(key, '')
+        if isinstance(value, list):
+            value = value[0] if value else ''
+        return (value or '').strip()
+
+    values = []
+    for key, default, limit in (
+            ('pyperformance_processes', pypybuilds.PYPERF_DEFAULT_PROCESSES,
+             PYPERFORMANCE_MAX_PROCESSES),
+            ('pyperformance_loops_multiplier', 1,
+             PYPERFORMANCE_MAX_LOOPS_MULTIPLIER)):
+        value = single(key)
+        if not value:
+            values.append((default, default))
+            continue
+        if not (value.isdigit() and 1 <= int(value) <= limit):
+            raise ValidationError(
+                "%s must be a number from 1 to %d: %r" % (key, limit, value))
+        values.append((int(value), default))
+    if all(value == default for value, default in values):
+        return
+    if not single('branch'):
+        raise ValidationError(
+            "Set the branch to use a non-default pyperformance processes or "
+            "loops multiplier: the results are uploaded under a name made "
+            "from it")
+    work = values[0][0] * values[1][0]
+    if work > PYPERFORMANCE_MAX_WORK:
+        raise ValidationError(
+            "pyperformance processes * loops multiplier is %d, more than %d: "
+            "that takes too long" % (work, PYPERFORMANCE_MAX_WORK))
+
+
 class BenchmarkForceScheduler(CustomForceScheduler):
     '''
     A ForceScheduler with extra fields: benchmark_branch and pyperformance_spec
@@ -81,6 +127,14 @@ class BenchmarkForceScheduler(CustomForceScheduler):
             pyperformance_spec=StringParameter(name="pyperformance_spec",
                                                label="pyperformance pip specifier:",
                                                default="pyperformance", length=60),
+            pyperformance_processes=StringParameter(
+                name="pyperformance_processes",
+                label="pyperformance JIT run, processes:",
+                default="6", size=4),
+            pyperformance_loops_multiplier=StringParameter(
+                name="pyperformance_loops_multiplier",
+                label="pyperformance JIT run, loops multiplier:",
+                default="1", size=4),
             properties=[ CodebaseParameter('PyPy repo', label='PyPy Repo')],
             **kwargs):
         CustomForceScheduler.__init__(self, name, builderNames, **kwargs)
@@ -93,8 +147,13 @@ class BenchmarkForceScheduler(CustomForceScheduler):
         self.forcedProperties.append(benchmark_branch)
         self.all_fields.append(pyperformance_spec)
         self.forcedProperties.append(pyperformance_spec)
+        for param in (pyperformance_processes,
+                      pyperformance_loops_multiplier):
+            self.all_fields.append(param)
+            self.forcedProperties.append(param)
 
     def force(self, owner, builderNames=None, **kwargs):
+        check_pyperformance_settings(kwargs)
         spec = kwargs.get('pyperformance_spec', 'pyperformance')
         if isinstance(spec, list):
             spec = spec[0] if spec else 'pyperformance'

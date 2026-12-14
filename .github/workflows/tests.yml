@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bot2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # buildbot 0.8.8 needs Python 2.7, which setup-python no longer has
+      - name: Run the bot2 tests on CPython 2.7
+        run: |
+          docker run --rm -v "$PWD":/src -w /src python:2.7.18-buster bash -ec '
+            pip install -r requirements.txt "incremental==21.3.0"
+            cd bot2
+            python -m pytest pypybuildbot/test -v
+          '

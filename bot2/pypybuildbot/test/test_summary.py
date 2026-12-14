@@ -1,3 +1,4 @@
+import time
 from zope.interface import implements
 from buildbot import interfaces as buildbot_intefaces
 from buildbot.status import builder as status_builder
@@ -889,16 +890,20 @@ class TestSummary(object):
         add_builds(builder2, [('50000', ". TEST2\n")])
         add_builds(builder2, [('60000', "F TEST2\n")])
 
-        builder1.getBuild(0).started  = 1228258800 # 3 Dec 2008
-        builder1.getBuild(0).finished = 1228258800 # 3 Dec 2008
-        builder2.getBuild(1).started  = 1228431600 # 5 Dec 2008
-        builder2.getBuild(1).finished = 1228431600 # 5 Dec 2008
+        def noon(year, month, day):
+            # the summary shows local dates
+            return time.mktime((year, month, day, 12, 0, 0, 0, 0, -1))
 
-        builder2.getBuild(0).started  = 1227913200 # 29 Nov 2008
-        builder2.getBuild(0).finished = 1227913200 # 29 Nov 2008
+        builder1.getBuild(0).started  = noon(2008, 12, 3)
+        builder1.getBuild(0).finished = noon(2008, 12, 3)
+        builder2.getBuild(1).started  = noon(2008, 12, 5)
+        builder2.getBuild(1).finished = noon(2008, 12, 5)
+
+        builder2.getBuild(0).started  = noon(2008, 11, 29)
+        builder2.getBuild(0).finished = noon(2008, 11, 29)
 
         s = summary.Summary()
-        s._now = lambda: 1229209200 # 15 Dec 2008
+        s._now = lambda: noon(2008, 12, 15)
         req = FakeRequest([builder1, builder2])
         out = s.body(req)
 
