@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # buildbot 0.8.8 needs Python 2.7, which setup-python no longer has
       - name: Run the bot2 tests on CPython 2.7
         run: |
