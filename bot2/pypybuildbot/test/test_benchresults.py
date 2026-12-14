@@ -32,6 +32,14 @@ def test_name_pypy_pyperformance():
     assert n.host == ''
 
 
+def test_name_pypy_pyperformance_runs_tag():
+    n = BenchResultName('189477:e261d90efbb6-runs1-loops10-64-pyperformance.json')
+    assert n.suite == 'pyperformance'
+    assert n.sha == 'e261d90efbb6'
+    assert n.bits == '64'
+    assert n.tag == 'runs1-loops10'
+
+
 def test_name_pypy_pyperformance_nojit():
     n = BenchResultName('189477:e261d90efbb6-64-pyperformance-nojit.json')
     assert n.suite == 'pyperformance'

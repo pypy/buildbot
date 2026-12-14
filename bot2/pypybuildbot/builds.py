@@ -1062,6 +1062,49 @@ def pyperformance_loops_ref(jit):
     return path, 'pyperformance-loops-' + name, '%s@%s' % (name, sha[:12])
 
 
+# pyperf's number of processes per benchmark on a JIT
+PYPERF_DEFAULT_PROCESSES = 6
+# the reference loops count, scaled by the loops multiplier, is written here
+PYPERFORMANCE_SCALED_LOOPS = 'pyperformance-loops-scaled.json'
+
+
+def _positive_int_property(props, name, default):
+    # nightly builds have no such property
+    value = str(props.getProperty(name) or '').strip()
+    if value.isdigit() and int(value) > 0:
+        return int(value)
+    return default
+
+
+def pyperformance_processes(props):
+    return _positive_int_property(props, 'pyperformance_processes',
+                                  PYPERF_DEFAULT_PROCESSES)
+
+
+def pyperformance_loops_multiplier(props):
+    return _positive_int_property(props, 'pyperformance_loops_multiplier', 1)
+
+
+def pyperformance_variant_tag(props):
+    """Tag for a JIT run with non-default settings, '' for the default"""
+    parts = []
+    processes = pyperformance_processes(props)
+    if processes != PYPERF_DEFAULT_PROCESSES:
+        parts.append('runs%d' % processes)
+    multiplier = pyperformance_loops_multiplier(props)
+    if multiplier != 1:
+        parts.append('loops%d' % multiplier)
+    return '-'.join(parts)
+
+
+SCALE_LOOPS_SCRIPT = (
+    'import json, sys; '
+    'd = json.load(open(sys.argv[1])); '
+    '[b["metadata"].__setitem__("loops", b["metadata"]["loops"] * int(sys.argv[2])) '
+    'for b in d["benchmarks"]]; '
+    'json.dump(d, open(sys.argv[3], "w"))')
+
+
 class JITBenchmark(factory.BuildFactory):
     def __init__(self, platform='linux', host='benchmarker', postfix='',
                  upload_credentials=None):
@@ -1225,7 +1268,7 @@ class JITBenchmark(factory.BuildFactory):
                     'venv', 'recreate', '-p', target]
 
         def get_pyperformance_run_cmd(outfile, jit, inherit_environ=None,
-                                      processes=None, values=None):
+                                      fast=False):
             # --same-loops: calibration can pick a different loops count per
             # run, and the mean of a warming-up JIT depends on it
             path, ref, stamp = pyperformance_loops_ref(jit)
@@ -1236,24 +1279,48 @@ class JITBenchmark(factory.BuildFactory):
                 target = props.getProperty('target_path')
                 inherit = ('--inherit-environ %s ' % inherit_environ
                            if inherit_environ else '')
-                # --processes and --values come from
-                # patch_pyperformance_processes_pypy.py
-                procs = ('--processes %d ' % processes
-                         if processes is not None else '')
-                if values is not None:
-                    procs += '--values %d ' % values
+                procs = '-f ' if fast else ''
+                loops = ref
+                scale = ''
+                if jit == 'jit':
+                    # the forced settings only apply to the JIT run
+                    processes = pyperformance_processes(props)
+                    if processes != PYPERF_DEFAULT_PROCESSES:
+                        # from patch_pyperformance_processes_pypy.py
+                        procs += '--processes %d ' % processes
+                    multiplier = pyperformance_loops_multiplier(props)
+                    if multiplier != 1:
+                        loops = PYPERFORMANCE_SCALED_LOOPS
+                        scale = ("python3 -c '%s' %s %d %s && "
+                                 'echo "loops multiplier: %d" && '
+                                 % (SCALE_LOOPS_SCRIPT, ref, multiplier,
+                                    loops, multiplier))
                 return ['bash', '-c',
                         'rm -f %s && '
-                        'echo "loops reference: %s (from %s)" && '
+                        'echo "loops reference: %s (from %s)" && %s'
                         './pyperformance_venv/bin/python -m pyperformance run '
                         '%s%s--same-loops %s --python %s --output %s'
-                        % (outfile, stamp, source, procs, inherit,
-                           ref, target, outfile)]
+                        % (outfile, stamp, source, scale, procs, inherit,
+                           loops, target, outfile)]
             return _cmd
+
+        def _tagged_branch(props, branch):
+            # keep non-default runs out of the branch's own timeline
+            tag = pyperformance_variant_tag(props)
+            return branch + '-' + tag if tag else branch
+
+        # A run with forced settings is only about the JIT run of
+        # pyperformance: everything else is skipped
+        def is_default_run(step):
+            return not pyperformance_variant_tag(step.build)
+
+        def is_default_py3_run(step):
+            return is_py3_target(step) and is_default_run(step)
 
         @renderer
         def get_pyperformance_upload_cmd(props):
             exe, project, rev, branch = _props_for_upload(props)
+            branch = _tagged_branch(props, branch)
             return ['python3', 'bulk_upload.py', 'pyperformance_result.json',
                     '-e', exe + '-jit' + postfix, '-H', upload_env['SPEED_UPLOAD_HOST'],
                     '-P', project, '-r', rev, '-B', branch,
@@ -1294,6 +1361,7 @@ class JITBenchmark(factory.BuildFactory):
             locks=[lock.access('exclusive')],
             description="run classic",
             command=get_cmd,
+            doStepIf=is_default_run,
             workdir='./benchmarks',
             timeout=3600))
 
@@ -1387,7 +1455,7 @@ if failed:
         self.addStep(ShellCmd(
             description='run pyperformance %s (jit)' % PYPERFORMANCE_VERSION,
             command=get_pyperformance_run_cmd('pyperformance_result.json',
-                                              'jit', processes=1),
+                                              'jit'),
             locks=[lock.access('exclusive')],
             doStepIf=is_py3_target,
             workdir='.',
@@ -1397,10 +1465,10 @@ if failed:
             command=get_pyperformance_run_cmd('pyperformance_nojit_result.json',
                                               'nojit',
                                               inherit_environ='PYPY_DISABLE_JIT',
-                                              processes=1, values=6),
+                                              fast=True),
             env={'PYPY_DISABLE_JIT': '1'},
             locks=[lock.access('exclusive')],
-            doStepIf=is_py3_target,
+            doStepIf=is_default_py3_run,
             workdir='.',
             timeout=7200))
         self.addStep(UploadCmd(
@@ -1408,12 +1476,14 @@ if failed:
             command=get_upload_baseline_cmd,
             env=upload_env,
             logEnviron=False,
+            doStepIf=is_default_run,
             workdir='.'))
         self.addStep(UploadCmd(
             description='upload legacy results (jit-off)',
             command=get_upload_changed_cmd,
             env=upload_env,
             logEnviron=False,
+            doStepIf=is_default_run,
             workdir='.'))
         self.addStep(UploadCmd(
             description='upload pyperformance results (jit)',
@@ -1427,7 +1497,7 @@ if failed:
             command=get_pyperformance_nojit_upload_cmd,
             env=upload_env,
             logEnviron=False,
-            doStepIf=is_py3_target,
+            doStepIf=is_default_py3_run,
             workdir='.'))
 
         # Stamp the loops reference into the archived files; after the
@@ -1438,15 +1508,28 @@ if failed:
             slavedest='annotate_results.py',
             doStepIf=is_py3_target,
             workdir='.'))
-        annotate = []
-        for jit, outfile in (('jit', 'pyperformance_result.json'),
-                             ('nojit', 'pyperformance_nojit_result.json')):
-            annotate.append(
-                'python3 annotate_results.py --set buildbot_same_loops=%s %s'
-                % (pyperformance_loops_ref(jit)[2], outfile))
+        @renderer
+        def get_annotate_cmd(props):
+            tag = pyperformance_variant_tag(props)
+            stamp = pyperformance_loops_ref('jit')[2]
+            multiplier = pyperformance_loops_multiplier(props)
+            if multiplier != 1:
+                stamp += ':x%d' % multiplier
+            cmd = 'python3 annotate_results.py --set buildbot_same_loops=%s' % stamp
+            if tag:
+                cmd += ' --set buildbot_variant=%s' % tag
+            annotate = [cmd + ' pyperformance_result.json']
+            if not tag:
+                # no nojit run with forced settings
+                annotate.append(
+                    'python3 annotate_results.py --set buildbot_same_loops=%s '
+                    'pyperformance_nojit_result.json'
+                    % pyperformance_loops_ref('nojit')[2])
+            return ['bash', '-c', ' && '.join(annotate)]
+
         self.addStep(ShellCmd(
             description='annotate pyperformance results',
-            command=['bash', '-c', ' && '.join(annotate)],
+            command=get_annotate_cmd,
             doStepIf=is_py3_target,
             haltOnFailure=False,
             workdir='.'))
@@ -1456,16 +1539,27 @@ if failed:
         resfile = os.path.expanduser("~/bench_results/%s-%s.json" % (filename, host))
         self.addStep(transfer.FileUpload(slavesrc="benchmarks/result.json",
                                          masterdest=WithProperties(resfile),
+                                         doStepIf=is_default_run,
                                          workdir="."))
-        pyresfile = os.path.expanduser("~/bench_results/%s-pyperformance.json" % filename)
+
+        # the tag keeps a run with forced settings from overwriting the file
+        # the same revision already has
+        @renderer
+        def pyresfile(props):
+            tag = pyperformance_variant_tag(props)
+            name = '%s%s%s-pyperformance.json' % (
+                props.getProperty('got_revision'), '-' + tag if tag else '',
+                postfix or '')
+            return os.path.expanduser("~/bench_results/" + name)
+
         self.addStep(transfer.FileUpload(slavesrc="pyperformance_result.json",
-                                         masterdest=WithProperties(pyresfile),
+                                         masterdest=pyresfile,
                                          doStepIf=is_py3_target,
                                          workdir="."))
         pynoresfile = os.path.expanduser("~/bench_results/%s-pyperformance-nojit.json" % filename)
         self.addStep(transfer.FileUpload(slavesrc="pyperformance_nojit_result.json",
                                          masterdest=WithProperties(pynoresfile),
-                                         doStepIf=is_py3_target,
+                                         doStepIf=is_default_py3_run,
                                          workdir="."))
 
 

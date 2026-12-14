@@ -295,3 +295,49 @@ def test_pyperformance_loops_refs():
         assert len(entries) == len(set(entries))
         for b in data['benchmarks']:
             assert b['metadata']['loops'] >= 1
+
+
+class FakeProps(object):
+    def __init__(self, **properties):
+        self.properties = properties
+
+    def getProperty(self, name, default=None):
+        return self.properties.get(name, default)
+
+
+def test_pyperformance_variant_default():
+    # nightly builds have no such properties, a forced build the defaults
+    for props in (FakeProps(),
+                  FakeProps(pyperformance_processes='',
+                            pyperformance_loops_multiplier=' '),
+                  FakeProps(pyperformance_processes='6',
+                            pyperformance_loops_multiplier='1')):
+        assert builds.pyperformance_processes(props) == 6
+        assert builds.pyperformance_loops_multiplier(props) == 1
+        assert builds.pyperformance_variant_tag(props) == ''
+
+
+def test_pyperformance_variant_forced():
+    props = FakeProps(pyperformance_processes=' 1 ')
+    assert builds.pyperformance_variant_tag(props) == 'runs1'
+    props = FakeProps(pyperformance_loops_multiplier='10')
+    assert builds.pyperformance_variant_tag(props) == 'loops10'
+    props = FakeProps(pyperformance_processes='1',
+                      pyperformance_loops_multiplier='10')
+    assert builds.pyperformance_processes(props) == 1
+    assert builds.pyperformance_loops_multiplier(props) == 10
+    assert builds.pyperformance_variant_tag(props) == 'runs1-loops10'
+
+
+def test_scale_loops_script(tmpdir):
+    import json, subprocess
+    ref = tmpdir.join('ref.json')
+    ref.write(json.dumps({'metadata': {'source_run': 'x'}, 'benchmarks': [
+        {'metadata': {'name': 'a', 'loops': 1}},
+        {'metadata': {'name': 'b', 'loops': 256}}]}))
+    out = tmpdir.join('out.json')
+    subprocess.check_call(['python3', '-c', builds.SCALE_LOOPS_SCRIPT,
+                           str(ref), '10', str(out)])
+    data = json.loads(out.read())
+    assert [b['metadata']['loops'] for b in data['benchmarks']] == [10, 2560]
+    assert data['metadata'] == {'source_run': 'x'}
